@@ -2,46 +2,33 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Personal Notebook</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Pro Stylus Notebook</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    .paper-rule {
-      background-image: linear-gradient(#cbd5e1 1px, transparent 1px);
-      background-size: 100% 32px;
-    }
-    .paper-grid {
-      background-image: linear-gradient(#cbd5e1 1px, transparent 1px), linear-gradient(90deg, #cbd5e1 1px, transparent 1px);
-      background-size: 32px 32px;
-    }
-    .paper-dot {
-      background-image: radial-gradient(#94a3b8 1.5px, transparent 1.5px);
-      background-size: 24px 24px;
-    }
-    canvas { touch-action: none; }
+    .paper-rule { background-image: linear-gradient(#cbd5e1 1px, transparent 1px); background-size: 100% 32px; }
+    .paper-grid { background-image: linear-gradient(#cbd5e1 1px, transparent 1px), linear-gradient(90deg, #cbd5e1 1px, transparent 1px); background-size: 32px 32px; }
+    .paper-dot { background-image: radial-gradient(#94a3b8 1.5px, transparent 1.5px); background-size: 24px 24px; }
+    .stylus-only { touch-action: pan-x pan-y pinch-zoom; }
+    .all-input { touch-action: none; }
   </style>
 </head>
 <body class="bg-gray-100 text-gray-800 select-none">
 
   <!-- HOME VIEW -->
   <div id="homeView" class="flex h-screen">
-    <!-- Sidebar -->
-    <aside class="w-60 bg-slate-200 p-4 flex flex-col justify-between">
+    <aside class="w-56 bg-slate-200 p-4 flex flex-col justify-between">
       <div>
-        <h1 class="font-bold text-lg mb-6 px-2">📓 My Notes</h1>
-        <div class="space-y-1">
-          <div class="bg-blue-600 text-white px-3 py-2 rounded-lg font-medium">Unfiled</div>
-          <div class="px-3 py-2 text-gray-600">Stationery Center</div>
-        </div>
+        <h1 class="font-bold text-lg mb-6 px-2">✒️ Pro Notes</h1>
+        <div class="bg-blue-600 text-white px-3 py-2 rounded-lg font-medium text-sm">All Notebooks</div>
       </div>
-      <p class="text-xs text-gray-500 px-2">Saved locally in browser</p>
+      <p class="text-xs text-gray-500 px-2">Unlimited Offline Storage</p>
     </aside>
 
-    <!-- Main Grid -->
-    <main class="flex-1 p-8 overflow-y-auto">
+    <main class="flex-1 p-6 overflow-y-auto">
       <div class="flex justify-between items-center mb-6">
-        <h2 class="text-2xl font-bold">Unfiled Notebooks</h2>
-        <button onclick="openModal()" class="bg-blue-600 text-white px-4 py-2 rounded-lg shadow hover:bg-blue-700">+ New Notebook</button>
+        <h2 class="text-2xl font-bold">My Notebooks</h2>
+        <button onclick="openModal()" class="bg-blue-600 text-white px-4 py-2 rounded-lg shadow hover:bg-blue-700 text-sm">+ New Notebook</button>
       </div>
       <div id="notebookList" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-6"></div>
     </main>
@@ -49,99 +36,124 @@
 
   <!-- NEW NOTEBOOK MODAL -->
   <div id="modal" class="hidden fixed inset-0 bg-black/40 flex items-center justify-center z-50">
-    <div class="bg-white rounded-2xl w-[500px] p-6 shadow-2xl">
+    <div class="bg-white rounded-2xl w-[460px] p-6 shadow-2xl">
       <div class="flex justify-between items-center border-b pb-3 mb-4">
-        <button onclick="closeModal()" class="text-gray-500">Cancel</button>
+        <button onclick="closeModal()" class="text-gray-500 text-sm">Cancel</button>
         <h3 class="font-semibold">New Notebook</h3>
         <button onclick="createNotebook()" class="bg-blue-600 text-white px-4 py-1 rounded-lg text-sm">Create</button>
       </div>
 
-      <label class="block text-xs text-gray-500 mb-1">Title</label>
-      <input id="nbTitle" type="text" value="Untitled Notebook" class="w-full border rounded-lg px-3 py-2 mb-4 outline-none focus:border-blue-500" />
+      <input id="nbTitle" type="text" value="Untitled Notebook" class="w-full border rounded-lg px-3 py-2 mb-4 text-sm outline-none focus:border-blue-500" />
 
-      <label class="block text-xs text-gray-500 mb-2">Cover Color</label>
+      <label class="block text-xs text-gray-500 mb-2">Cover</label>
       <div class="flex gap-3 mb-4" id="coverOptions">
-        <button data-color="#c2a68c" class="cover-btn w-12 h-16 rounded border-2 border-blue-600 bg-[#c2a68c]"></button>
-        <button data-color="#93c5fd" class="cover-btn w-12 h-16 rounded border bg-[#93c5fd]"></button>
-        <button data-color="#fca5a5" class="cover-btn w-12 h-16 rounded border bg-[#fca5a5]"></button>
-        <button data-color="#86efac" class="cover-btn w-12 h-16 rounded border bg-[#86efac]"></button>
-        <button data-color="#1e293b" class="cover-btn w-12 h-16 rounded border bg-[#1e293b]"></button>
+        <button data-color="#c2a68c" class="cover-btn w-10 h-14 rounded border-2 border-blue-600 bg-[#c2a68c]"></button>
+        <button data-color="#93c5fd" class="cover-btn w-10 h-14 rounded border bg-[#93c5fd]"></button>
+        <button data-color="#fca5a5" class="cover-btn w-10 h-14 rounded border bg-[#fca5a5]"></button>
+        <button data-color="#86efac" class="cover-btn w-10 h-14 rounded border bg-[#86efac]"></button>
+        <button data-color="#1e293b" class="cover-btn w-10 h-14 rounded border bg-[#1e293b]"></button>
       </div>
 
-      <label class="block text-xs text-gray-500 mb-2">Paper Template</label>
-      <div class="grid grid-cols-4 gap-2 mb-4" id="templateOptions">
-        <button data-tpl="paper-plain" class="tpl-btn border rounded-lg py-3 text-xs font-medium">Plain</button>
-        <button data-tpl="paper-rule" class="tpl-btn border-2 border-blue-600 rounded-lg py-3 text-xs font-medium bg-blue-50">Rule</button>
-        <button data-tpl="paper-grid" class="tpl-btn border rounded-lg py-3 text-xs font-medium">Grid</button>
-        <button data-tpl="paper-dot" class="tpl-btn border rounded-lg py-3 text-xs font-medium">Dot</button>
+      <label class="block text-xs text-gray-500 mb-2">Template</label>
+      <div class="grid grid-cols-4 gap-2 mb-4">
+        <button data-tpl="paper-plain" class="tpl-btn border rounded-lg py-2 text-xs">Plain</button>
+        <button data-tpl="paper-rule" class="tpl-btn border-2 border-blue-600 rounded-lg py-2 text-xs bg-blue-50">Rule</button>
+        <button data-tpl="paper-grid" class="tpl-btn border rounded-lg py-2 text-xs">Grid</button>
+        <button data-tpl="paper-dot" class="tpl-btn border rounded-lg py-2 text-xs">Dot</button>
       </div>
 
       <label class="block text-xs text-gray-500 mb-2">Paper Color</label>
-      <div class="flex gap-3" id="paperColorOptions">
+      <div class="flex gap-3">
         <button data-bg="#ffffff" class="bg-btn w-7 h-7 rounded-full border-2 border-blue-600 bg-white"></button>
         <button data-bg="#fefce8" class="bg-btn w-7 h-7 rounded-full border bg-[#fefce8]"></button>
-        <button data-bg="#1e293b" class="bg-btn w-7 h-7 rounded-full border bg-[#1e293b]"></button>
+        <button data-bg="#0f172a" class="bg-btn w-7 h-7 rounded-full border bg-[#0f172a]"></button>
       </div>
     </div>
   </div>
 
   <!-- EDITOR VIEW -->
   <div id="editorView" class="hidden flex-col h-screen bg-gray-200">
-    <!-- Toolbar -->
-    <header class="bg-white shadow-sm px-4 py-2 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <button onclick="goHome()" class="px-3 py-1 rounded-lg bg-gray-100 hover:bg-gray-200 text-sm">← Back</button>
-        <span id="editorTitle" class="font-semibold text-sm">Notebook</span>
+    <header class="bg-white shadow-sm px-3 py-2 flex flex-wrap items-center justify-between gap-2 z-10">
+      <div class="flex items-center gap-2">
+        <button onclick="goHome()" class="px-2.5 py-1 rounded-lg bg-gray-100 text-xs font-medium">← Back</button>
+        <button onclick="undo()" class="px-2.5 py-1 rounded-lg bg-gray-100 text-xs">↩ Undo</button>
+        <button onclick="redo()" class="px-2.5 py-1 rounded-lg bg-gray-100 text-xs">↪ Redo</button>
       </div>
 
-      <!-- Pens & Tools -->
-      <div class="flex items-center gap-2 bg-gray-100 px-3 py-1 rounded-full">
-        <button onclick="setTool('pen')" id="btnPen" class="px-3 py-1 rounded-full bg-blue-600 text-white text-xs">Pen</button>
-        <button onclick="setTool('highlighter')" id="btnHigh" class="px-3 py-1 rounded-full text-xs">Highlighter</button>
-        <button onclick="setTool('eraser')" id="btnEraser" class="px-3 py-1 rounded-full text-xs">Eraser</button>
-        <input type="color" id="penColor" value="#1e293b" class="w-6 h-6 rounded-full cursor-pointer border-0" />
-        <input type="range" id="penSize" min="1" max="20" value="3" class="w-20" />
-        <button onclick="clearCanvas()" class="px-2 py-1 text-xs text-red-600">Clear</button>
+      <!-- Pen Tools -->
+      <div class="flex items-center gap-1.5 bg-gray-100 px-3 py-1 rounded-full">
+        <button onclick="setTool('pen')" id="btnPen" class="px-2.5 py-1 rounded-full bg-blue-600 text-white text-xs">Pen</button>
+        <button onclick="setTool('fountain')" id="btnFountain" class="px-2.5 py-1 rounded-full text-xs">Fountain</button>
+        <button onclick="setTool('highlighter')" id="btnHigh" class="px-2.5 py-1 rounded-full text-xs">Marker</button>
+        <button onclick="setTool('eraser')" id="btnEraser" class="px-2.5 py-1 rounded-full text-xs">Eraser</button>
+        <input type="color" id="penColor" value="#1e293b" class="w-5 h-5 rounded-full cursor-pointer border-0" />
+        <input type="range" id="penSize" min="1" max="15" value="3" class="w-16" />
       </div>
 
-      <button onclick="saveCurrentPage()" class="bg-green-600 text-white px-4 py-1 rounded-lg text-sm">Save</button>
+      <!-- Stylus Lock & Page Controls -->
+      <div class="flex items-center gap-2">
+        <button onclick="toggleStylusMode()" id="stylusBtn" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-medium">✒️ Stylus Only: ON</button>
+        <div class="flex items-center bg-gray-100 rounded-lg px-2 py-1 text-xs gap-2">
+          <button onclick="changePage(-1)">◀</button>
+          <span id="pageIndicator">1 / 1</span>
+          <button onclick="changePage(1)">▶</button>
+          <button onclick="addNewPage()" class="bg-blue-600 text-white px-2 py-0.5 rounded ml-1">+ Page</button>
+        </div>
+      </div>
     </header>
 
-    <!-- Canvas Area -->
-    <div class="flex-1 overflow-auto flex justify-center p-6">
-      <div id="paperWrapper" class="shadow-xl bg-white paper-rule" style="width: 794px; height: 1123px;">
-        <canvas id="drawCanvas" width="794" height="1123"></canvas>
+    <!-- Canvas Container -->
+    <div id="scrollContainer" class="flex-1 overflow-auto flex justify-center p-4">
+      <div id="paperWrapper" class="shadow-xl bg-white paper-rule relative" style="width: 794px; height: 1123px; flex-shrink: 0;">
+        <canvas id="drawCanvas" width="794" height="1123" class="stylus-only"></canvas>
       </div>
     </div>
   </div>
 
   <script>
-    let notebooks = JSON.parse(localStorage.getItem('my_notebooks') || '[]');
+    // IndexedDB Setup for Unlimited Storage
+    let db;
+    const req = indexedDB.open("ProNotesDB", 1);
+    req.onupgradeneeded = e => e.target.result.createObjectStore("notebooks", { keyPath: "id" });
+    req.onsuccess = e => { db = e.target.result; loadAllNotebooks(); };
+
+    let notebooks = [], currentNb = null, pageIndex = 0;
     let selectedCover = '#c2a68c', selectedTpl = 'paper-rule', selectedBg = '#ffffff';
-    let currentNbId = null, tool = 'pen', drawing = false;
+    let tool = 'pen', drawing = false, stylusOnly = true;
+    let history = [], redoStack = [], lastX = 0, lastY = 0;
 
     const canvas = document.getElementById('drawCanvas');
     const ctx = canvas.getContext('2d');
 
-    // Modal Selectors
+    // UI Selectors
     document.querySelectorAll('.cover-btn').forEach(b => b.onclick = () => {
       document.querySelectorAll('.cover-btn').forEach(x => x.classList.remove('border-2', 'border-blue-600'));
-      b.classList.add('border-2', 'border-blue-600');
-      selectedCover = b.dataset.color;
+      b.classList.add('border-2', 'border-blue-600'); selectedCover = b.dataset.color;
     });
     document.querySelectorAll('.tpl-btn').forEach(b => b.onclick = () => {
       document.querySelectorAll('.tpl-btn').forEach(x => x.classList.remove('border-2', 'border-blue-600', 'bg-blue-50'));
-      b.classList.add('border-2', 'border-blue-600', 'bg-blue-50');
-      selectedTpl = b.dataset.tpl;
+      b.classList.add('border-2', 'border-blue-600', 'bg-blue-50'); selectedTpl = b.dataset.tpl;
     });
     document.querySelectorAll('.bg-btn').forEach(b => b.onclick = () => {
       document.querySelectorAll('.bg-btn').forEach(x => x.classList.remove('border-2', 'border-blue-600'));
-      b.classList.add('border-2', 'border-blue-600');
-      selectedBg = b.dataset.bg;
+      b.classList.add('border-2', 'border-blue-600'); selectedBg = b.dataset.bg;
     });
 
     function openModal() { document.getElementById('modal').classList.remove('hidden'); }
     function closeModal() { document.getElementById('modal').classList.add('hidden'); }
+
+    function saveNotebookToDB(nb) {
+      const tx = db.transaction("notebooks", "readwrite");
+      tx.objectStore("notebooks").put(nb);
+    }
+
+    function loadAllNotebooks() {
+      const tx = db.transaction("notebooks", "readonly");
+      tx.objectStore("notebooks").getAll().onsuccess = e => {
+        notebooks = e.target.result || [];
+        renderHome();
+      };
+    }
 
     function createNotebook() {
       const nb = {
@@ -150,19 +162,19 @@
         cover: selectedCover,
         template: selectedTpl,
         bg: selectedBg,
-        image: null
+        pages: [null] // Unlimited pages array
       };
       notebooks.push(nb);
-      saveAll();
+      saveNotebookToDB(nb);
       closeModal();
       openEditor(nb.id);
     }
 
     function renderHome() {
-      const list = document.getElementById('notebookList');
-      list.innerHTML = notebooks.map(nb => `
+      document.getElementById('notebookList').innerHTML = notebooks.map(nb => `
         <div onclick="openEditor(${nb.id})" class="cursor-pointer group">
-          <div style="background:${nb.cover}" class="h-48 rounded-r-xl rounded-l-sm shadow-md group-hover:scale-105 transition p-4 flex items-end">
+          <div style="background:${nb.cover}" class="h-44 rounded-r-xl rounded-l-sm shadow-md group-hover:scale-105 transition p-3 flex flex-col justify-between">
+            <span class="self-end bg-black/30 text-white text-[10px] px-2 py-0.5 rounded-full">${nb.pages.length} Pages</span>
             <span class="bg-white/90 px-2 py-1 rounded text-xs font-semibold truncate w-full">${nb.title}</span>
           </div>
         </div>
@@ -170,22 +182,51 @@
     }
 
     function openEditor(id) {
-      currentNbId = id;
-      const nb = notebooks.find(n => n.id === id);
+      currentNb = notebooks.find(n => n.id === id);
+      pageIndex = 0;
       document.getElementById('homeView').classList.add('hidden');
       document.getElementById('editorView').classList.remove('hidden');
       document.getElementById('editorView').classList.add('flex');
-      document.getElementById('editorTitle').innerText = nb.title;
 
       const wrapper = document.getElementById('paperWrapper');
-      wrapper.className = `shadow-xl ${nb.template}`;
-      wrapper.style.backgroundColor = nb.bg;
+      wrapper.className = `shadow-xl ${currentNb.template}`;
+      wrapper.style.backgroundColor = currentNb.bg;
+      loadPage();
+    }
 
+    function loadPage() {
+      document.getElementById('pageIndicator').innerText = `${pageIndex + 1} / ${currentNb.pages.length}`;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      if (nb.image) {
+      history = []; redoStack = [];
+      if (currentNb.pages[pageIndex]) {
         const img = new Image();
-        img.onload = () => ctx.drawImage(img, 0, 0);
-        img.src = nb.image;
+        img.onload = () => { ctx.drawImage(img, 0, 0); saveHistory(); };
+        img.src = currentNb.pages[pageIndex];
+      } else {
+        saveHistory();
+      }
+    }
+
+    function saveCurrentPage() {
+      if (!currentNb) return;
+      currentNb.pages[pageIndex] = canvas.toDataURL();
+      saveNotebookToDB(currentNb);
+    }
+
+    function addNewPage() {
+      saveCurrentPage();
+      currentNb.pages.push(null);
+      pageIndex = currentNb.pages.length - 1;
+      saveNotebookToDB(currentNb);
+      loadPage();
+    }
+
+    function changePage(dir) {
+      const next = pageIndex + dir;
+      if (next >= 0 && next < currentNb.pages.length) {
+        saveCurrentPage();
+        pageIndex = next;
+        loadPage();
       }
     }
 
@@ -194,60 +235,112 @@
       document.getElementById('editorView').classList.add('hidden');
       document.getElementById('editorView').classList.remove('flex');
       document.getElementById('homeView').classList.remove('hidden');
-      renderHome();
+      loadAllNotebooks();
+    }
+
+    function toggleStylusMode() {
+      stylusOnly = !stylusOnly;
+      const btn = document.getElementById('stylusBtn');
+      btn.innerText = stylusOnly ? '✒️ Stylus Only: ON' : '👆 Touch + Stylus';
+      btn.className = stylusOnly
+        ? 'px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-medium'
+        : 'px-2.5 py-1 rounded-lg bg-amber-500 text-white text-xs font-medium';
+      canvas.className = stylusOnly ? 'stylus-only' : 'all-input';
     }
 
     function setTool(t) {
       tool = t;
-      ['btnPen', 'btnHigh', 'btnEraser'].forEach(id => {
-        document.getElementById(id).className = 'px-3 py-1 rounded-full text-xs';
+      ['btnPen', 'btnFountain', 'btnHigh', 'btnEraser'].forEach(id => {
+        document.getElementById(id).className = 'px-2.5 py-1 rounded-full text-xs';
       });
-      const activeId = t === 'pen' ? 'btnPen' : t === 'highlighter' ? 'btnHigh' : 'btnEraser';
-      document.getElementById(activeId).className = 'px-3 py-1 rounded-full bg-blue-600 text-white text-xs';
+      const map = { pen: 'btnPen', fountain: 'btnFountain', highlighter: 'btnHigh', eraser: 'btnEraser' };
+      document.getElementById(map[t]).className = 'px-2.5 py-1 rounded-full bg-blue-600 text-white text-xs';
     }
 
+    // Stylus / Pointer Events with Palm Rejection
     canvas.addEventListener('pointerdown', (e) => {
+      if (stylusOnly && e.pointerType !== 'pen') return; // Reject finger/palm
+      e.preventDefault();
       drawing = true;
-      ctx.beginPath();
-      ctx.moveTo(e.offsetX, e.offsetY);
+      lastX = e.offsetX;
+      lastY = e.offsetY;
     });
 
     canvas.addEventListener('pointermove', (e) => {
       if (!drawing) return;
+      if (stylusOnly && e.pointerType !== 'pen') return;
+      e.preventDefault();
+
+      ctx.beginPath();
+      ctx.moveTo(lastX, lastY);
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
 
+      const baseSize = parseFloat(document.getElementById('penSize').value);
+      const pressure = e.pressure > 0 ? e.pressure : 0.5;
+
       if (tool === 'eraser') {
         ctx.globalCompositeOperation = 'destination-out';
-        ctx.lineWidth = 20;
+        ctx.lineWidth = 24;
       } else if (tool === 'highlighter') {
         ctx.globalCompositeOperation = 'source-over';
-        ctx.strokeStyle = document.getElementById('penColor').value + '55';
-        ctx.lineWidth = 18;
+        ctx.strokeStyle = document.getElementById('penColor').value + '44';
+        ctx.lineWidth = 20;
+      } else if (tool === 'fountain') {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.strokeStyle = document.getElementById('penColor').value;
+        ctx.lineWidth = baseSize * (pressure * 2.2); // Pressure sensitive
       } else {
         ctx.globalCompositeOperation = 'source-over';
         ctx.strokeStyle = document.getElementById('penColor').value;
-        ctx.lineWidth = document.getElementById('penSize').value;
+        ctx.lineWidth = baseSize;
       }
+
       ctx.lineTo(e.offsetX, e.offsetY);
       ctx.stroke();
+      lastX = e.offsetX;
+      lastY = e.offsetY;
     });
 
-    window.addEventListener('pointerup', () => { drawing = false; });
-
-    function clearCanvas() { ctx.clearRect(0, 0, canvas.width, canvas.height); }
-
-    function saveCurrentPage() {
-      const nb = notebooks.find(n => n.id === currentNbId);
-      if (nb) {
-        nb.image = canvas.toDataURL();
-        saveAll();
+    window.addEventListener('pointerup', () => {
+      if (drawing) {
+        drawing = false;
+        saveHistory();
+        saveCurrentPage();
       }
+    });
+
+    // Undo / Redo Logic
+    function saveHistory() {
+      if (history.length > 20) history.shift();
+      history.push(canvas.toDataURL());
+      redoStack = [];
     }
 
-    function saveAll() { localStorage.setItem('my_notebooks', JSON.stringify(notebooks)); }
+    function undo() {
+      if (history.length <= 1) return;
+      redoStack.push(history.pop());
+      restoreState(history[history.length - 1]);
+    }
 
-    renderHome();
+    function redo() {
+      if (!redoStack.length) return;
+      const state = redoStack.pop();
+      history.push(state);
+      restoreState(state);
+    }
+
+    function restoreState(dataUrl) {
+      const img = new Image();
+      img.onload = () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0);
+        saveCurrentPage();
+      };
+      img.src = dataUrl;
+    }
+
+    loadAllNotebooks();
   </script>
 </body>
-    </html>
+</html>
